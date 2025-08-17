@@ -1,0 +1,43 @@
+<% content_for :title, "Showing daily menu" %>
+
+<div class="md:w-2/3 w-full">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <h1 class="font-bold text-4xl">Showing daily menu</h1>
+
+
+  <%= render @daily_menu %>
+
+  <div class="mt-8">
+    <h2 class="font-bold text-2xl mb-4">Menu Items for this Day</h2>
+    <% if @daily_menu_items.any? %>
+      <div class="space-y-4">
+        <% @daily_menu_items.each do |dmi| %>
+          <div class="border rounded-lg p-4 bg-gray-50">
+            <strong class="block font-medium mb-1">Menu Item:</strong>
+            <%= link_to dmi.menu_item.name, menu_item_path(dmi.menu_item), class: "text-blue-600 hover:underline font-semibold" %>
+            <div class="flex space-x-2 mt-2">
+              <%= link_to "Edit", edit_daily_menu_item_path(dmi), class: "rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 font-medium" %>
+              <%= button_to "Remove", daily_menu_item_path(dmi), method: :delete, class: "rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Remove this menu item from the day?" } %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-center my-10">No menu items added for this day.</p>
+    <% end %>
+    <div class="mt-6 flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
+      <%= link_to "Add menu item to this day", new_daily_menu_item_path(daily_menu_id: @daily_menu.id), class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium" %>
+      <% if @daily_menu.grocery_list %>
+        <%= link_to "View grocery list", grocery_list_path(@daily_menu.grocery_list), class: "rounded-md px-3.5 py-2.5 bg-green-600 hover:bg-green-500 text-white font-medium" %>
+      <% end %>
+    </div>
+    </div>
+  </div>
+
+  <%= link_to "Edit this daily menu", edit_daily_menu_path(@daily_menu), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+  <%= link_to "Back to daily menus", daily_menus_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+  <%= button_to "Destroy this daily menu", @daily_menu, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+</div>

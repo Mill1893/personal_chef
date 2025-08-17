@@ -1,0 +1,108 @@
+<% content_for :title, "Elevate Your Plate with a Personal Chef" %>
+
+<div class="bg-gray-100 min-h-screen w-full">
+  <!-- Hero Section -->
+  <section class="bg-white py-16 shadow-md">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-5xl font-extrabold mb-4">Elevate Your Plate with a Personal Chef</h1>
+      <p class="text-xl mb-6">Indulge in delicious, personalized meals in the comfort of your own home.</p>
+      <a href="mailto:chef.sarah.lanter@gmail.com" class="inline-block px-8 py-4 bg-blue-600 text-white font-bold rounded-lg shadow hover:bg-blue-700 transition">Contact Now</a>
+      <div class="mt-8 flex justify-center">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Chef plating food" class="rounded-lg shadow-lg w-full max-w-md">
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiences Section -->
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold mb-8 text-center">Personalized Culinary Experiences</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="font-semibold text-xl mb-2">Private Dinners</h3>
+          <p class="mb-4">Celebrate life's special moments with an intimate and unforgettable dining experience. A customized menu will be created that caters to your unique tastes and preferences.</p>
+          <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80" alt="Private dinner" class="rounded-lg w-full">
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="font-semibold text-xl mb-2">Cooking Classes</h3>
+          <p class="mb-4">Gather your friends and family for a fun and interactive cooking class. Ingredients and equipment will be provided. No experience required!</p>
+          <img src="https://images.unsplash.com/photo-1464306076886-debede6b2b24?auto=format&fit=crop&w=400&q=80" alt="Cooking class" class="rounded-lg w-full">
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow">
+          <h3 class="font-semibold text-xl mb-2">Holiday Meals</h3>
+          <p class="mb-4">Take the stress out of holiday meal planning. Enjoy a variety of catering options, from traditional holiday fare to unique and exciting dishes that will impress your guests.</p>
+          <img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=400&q=80" alt="Holiday meal" class="rounded-lg w-full">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sample Menus Section -->
+  <section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold mb-8 text-center">Sample Menus</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <% @menu_items.each do |item| %>
+          <div class="border rounded-lg p-6 bg-gray-50 shadow">
+            <h3 class="font-semibold text-xl mb-2"><%= item.name %></h3>
+            <p class="mb-2 text-gray-700"><%= item.description %></p>
+            <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80" alt="Menu item" class="rounded-lg w-full mb-2">
+            <%= link_to "View Details", menu_item_path(item), class: "text-blue-600 hover:underline font-medium" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="py-16">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-4">Meet Chef Sarah Lanter</h2>
+      <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80" alt="Chef Sarah" class="rounded-full mx-auto mb-4 w-40 h-40 object-cover">
+      <p class="text-lg mb-4">Sarah is a certified sous chef with two culinary degrees. She is passionate about creating delicious meals in a more intimate setting, using seasonal ingredients and crafting dishes with complex flavor profiles.</p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="py-16 bg-white">
+    <div class="max-w-2xl mx-auto">
+      <h2 class="text-3xl font-bold mb-4 text-center">Contact</h2>
+      <form class="bg-gray-50 p-6 rounded-lg shadow space-y-4" action="mailto:chef.sarah.lanter@gmail.com" method="POST" enctype="text/plain">
+        <div>
+          <label for="name" class="block font-medium mb-1">Name</label>
+          <input type="text" id="name" name="name" class="w-full border rounded px-3 py-2" required>
+        </div>
+        <div>
+          <label for="email" class="block font-medium mb-1">Email*</label>
+          <input type="email" id="email" name="email" class="w-full border rounded px-3 py-2" required>
+        </div>
+        <div>
+          <label for="message" class="block font-medium mb-1">Message</label>
+          <textarea id="message" name="message" class="w-full border rounded px-3 py-2" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="px-6 py-3 bg-blue-600 text-white font-bold rounded-lg shadow hover:bg-blue-700 transition">Send</button>
+      </form>
+      <div class="mt-8 text-center">
+        <p class="mb-2">Denver, Colorado, United States</p>
+        <a href="mailto:chef.sarah.lanter@gmail.com" class="text-blue-600 hover:underline font-medium">chef.sarah.lanter@gmail.com</a><br>
+        <a href="tel:9135473794" class="text-blue-600 hover:underline font-medium">(913) 547-3794</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cozymeal Widget -->
+  <div class="max-w-4xl mx-auto my-16 flex justify-center">
+    <a class="cozymeal-widget text-center" target="_blank" rel="nofollow" href="https://www.cozymeal.com/widget/click?id=eyJpdiI6IkUxcXJva25WUUtMekpzWWN6NHAwR0E9PSIsInZhbHVlIjoiNlNaTWFlWThjSHR6a3c1VDNXVEZhUT09IiwibWFjIjoiMGUxODM1ZjQ2MGNjZmZlMjNiNzVhYzdlNmVkZGFjMjRiN2I2YWIzNWNiYWExZmU5YWRhYmUyMTYwZGM0OTA0NyJ9&amp;referer=" style="box-shadow: none;text-decoration:none;font-family:Open Sans;display:block; width:300px; border-radius:7px; border:1px solid #ccc; background:#fff;color:#000!important;"> <section style="width:100%; background:#f5f5f5; padding-top:10px; border-radius:7px 7px 0px 0px; "> <section style="float:left; width:124px; text-align:center;"> <img src="https://res.cloudinary.com/hz3gmuqw6/image/upload/c_fill,f_auto,h_400,q_60,w_400/host_phpCOKEto" style="box-shadow: none;width:87px; height:87px; border-radius:100%;"> </section> <section style="float:left; width:169px; padding-left:5px;text-align:center;"> <span style="font-size:16px; color:#000; margin-bottom:5px; font-weight:600">Chef Sarah</span> <section> <span style="width: 16px;height: 16px;display: inline-block;background:url(https://res.cloudinary.com/hz3gmuqw6/image/upload/c_fill,q_60/verified_seal_hxx4sf);"></span> <span style="font-size:15px; vertical-align: top;">Verified chef</span> </section> <section style="margin-bottom:1px;"> <span style="width:101px; height: 15px; margin-left: 31px; display: block; background:url(https://res.cloudinary.com/hz3gmuqw6/image/upload/c_fill,q_60/badge_stars_bkicow);"></span> </section> <span style="font-size:14px; color:#fe4912; text-decoration: underline;">69 Reviews</span> </section> <section style="clear:both;"></section>  <section style="margin: 0px 20px;padding-bottom: 15px;">  <section style="height: 1px;background: #ccc;margin:15px 0px;"></section> <section style=""> <section style="float:left;font-size:15px;font-weight:600;">Brian</section> <span style="width:101px; height: 15px; float:right; display: block; background:url(https://res.cloudinary.com/hz3gmuqw6/image/upload/c_fill,q_60/badge_stars_bkicow);"></span> <section style="clear:both; text-align:left; text-decoration:none!important;padding-top: 10px;"> We loved this class (Indian) and Sarah was an excellent instructor! We hope to do another one soon and hopefully Sarah will be available. Definitely recommend her. </section> </section>  <section style="height: 1px;background: #ccc;margin:15px 0px;"></section> <section style=""> <section style="float:left;font-size:15px;font-weight:600;">Beau</section> <span style="width:101px; height: 15px; float:right; display: block; background:url(https://res.cloudinary.com/hz3gmuqw6/image/upload/c_fill,q_60/badge_stars_bkicow);"></span> <section style="clear:both; text-align:left; text-decoration:none!important;padding-top: 10px;"> Sarah was such a skilled and chef and host. We loved the food and really appreciated the insights on cooking she provided during the preparation. Would 100% recommend! </section> </section>  <section style="height: 1px;background: #ccc;margin:15px 0px;"></section> <section style=""> <section style="float:left;font-size:15px;font-weight:600;">Danielle</section> <span style="width:101px; height: 15px; float:right; display: block; background:url(https://res.cloudinary.com/hz3gmuqw6/image/upload/c_fill,q_60/badge_stars_bkicow);"></span> <section style="clear:both; text-align:left; text-decoration:none!important;padding-top: 10px;"> This was such a fun class! Sarah was so knowledgeable and fun to work with. It was also the most delicious meal! I was incredibly impressed with her cooking skills. We would love to hire her again! </section> </section>  <section style="height: 1px;background: #ccc;margin:15px 0px;"></section> <section style="font-size:14px; color:#fe4912; text-decoration: underline; text-align:center; font-weight:600;">View more reviews</section> </section>  </section> <section style="background:#fff; height:35px; text-align:center; border-radius: 0px 0px 7px 7px;margin-bottom: 10px;"> <img style="box-shadow: none;display:initial;" src="https://res.cloudinary.com/hz3gmuqw6/image/upload/c_fill,h_35,q_60,w_86/cozymeal_badge_logo_rwnpgb"> </section> </a>
+  </div> 
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-100 py-8 mt-16">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="mb-4">
+        <a href="https://www.instagram.com/chef_sarahlanter/?hl=hi" target="_blank" class="mx-2 text-blue-400 hover:underline">Instagram</a>
+        <a href="https://www.tiktok.com/@chef_sarahlanter" target="_blank" class="mx-2 text-pink-400 hover:underline">TikTok</a>
+      </div>
+      <p class="mb-2">COPYRIGHT © 2024 CHEF SARAH LANTER - ALL RIGHTS RESERVED.</p>
+    </div>
+  </footer>
+</div>

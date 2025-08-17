@@ -1,0 +1,14 @@
+<h1>Grocery List for <%= grocery_list.daily_menu.date %></h1>
+<% grouped.each do |menu_item, dmi_list| %>
+  <h2><%= menu_item.name %></h2>
+  <ul>
+    <% menu_item.ingredients.each do |ingredient| %>
+      <li>
+        <%= ingredient.name %>
+        <% if ingredient.quantity.present? %>
+          - <%= ingredient.quantity %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
